@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Olorunfemi Komolafe — Research</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --text: #1a1a1a;
+    --text-2: #555;
+    --text-3: #888;
+    --border: rgba(0,0,0,0.1);
+    --surface: #f7f7f5;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  a { color: var(--teal-600); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--teal-600);
+    flex-shrink: 0;
+    border: 1px solid rgba(15,110,86,0.2);
+  }
+
+  .header-text { flex: 1; }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: var(--text-2);
+    margin-bottom: 12px;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+  }
+
+  .contact a {
+    color: var(--teal-600);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .pill {
+    font-size: 12px;
+    padding: 3px 11px;
+    border-radius: 20px;
+    background: var(--teal-50);
+    color: var(--teal-600);
+    border: 1px solid rgba(15,110,86,0.15);
+  }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 1.25rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .card-meta {
+    font-size: 12.5px;
+    color: var(--text-3);
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .card-meta span::before {
+    content: '·';
+    margin-right: 10px;
+    color: var(--border);
+  }
+  .card-meta span:first-child::before { content: none; }
+
+  .card-body {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.75;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .metric {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+  }
+
+  .metric-val {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 11.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+
+  .card-links {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .card-link {
+    font-size: 13px;
+    color: var(--teal-600);
+    border: 1px solid rgba(15,110,86,0.3);
+    border-radius: 8px;
+    padding: 5px 14px;
+    transition: background 0.15s;
+  }
+
+  .card-link:hover {
+    background: var(--teal-50);
+    text-decoration: none;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  .prose {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.8;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 520px) {
+    .page { padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 22px; }
+    .header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="avatar">MK</div>
+    <div class="header-text">
+      <h1>Michael Olorunfemi Komolafe</h1>
+      <p class="tagline">Agriculture &amp; AI Systems Researcher &nbsp;&middot;&nbsp; Lagos, Nigeria</p>
+      <div class="contact">
+        <a href="mailto:mikel.komolafe@gmail.com">mikel.komolafe@gmail.com</a>
+        <a href="https://github.com/TrumpDesigns/yolov8" target="_blank">github.com/TrumpDesigns/yolov8</a>
+      </div>
+      <div class="pills">
+        <span class="pill">Machine learning</span>
+        <span class="pill">Computer vision</span>
+        <span class="pill">Precision agriculture</span>
+        <span class="pill">AI deployment</span>
+        <span class="pill">Technical AI governance</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Academic research</div>
+
+    <div class="card">
+      <div class="card-title">An optimized convolutional neural network for detection and classification of weeds</div>
+      <div class="card-meta">
+        <span>MSc Information Technology</span>
+        <span>National Open University of Nigeria</span>
+        <span>October 2024</span>
+        <span>Supervisor: Dr. James Kehinde Ayeni</span>
+      </div>
+      <div class="card-body">
+        Developed and optimized a YOLOv8-based deep learning model for real-time weed detection and classification across 15 weed species in agricultural fields. Research addressed the challenge of deploying accurate, computationally efficient CV systems on resource-constrained hardware including drones and field robots. Dataset was curated across varied growth stages, lighting conditions, and field backgrounds to ensure real-world robustness. The model outperformed existing benchmark models on both precision and recall across all weed classes.
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">91.7%</div>
+          <div class="metric-label">mAP@0.5</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">80.0%</div>
+          <div class="metric-label">mAP@0.5:0.95</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">15</div>
+          <div class="metric-label">weed species</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">100</div>
+          <div class="metric-label">training epochs</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">YOLOv8</span>
+        <span class="tag">Transfer learning</span>
+        <span class="tag">Object detection</span>
+        <span class="tag">Roboflow</span>
+        <span class="tag">Google Colab</span>
+      </div>
+      <div class="card-links">
+        <a class="card-link" href="https://github.com/TrumpDesigns/yolov8" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Applied research &amp; industry work</div>
+
+    <div class="card">
+      <div class="card-title">Farm intelligence system</div>
+      <div class="card-meta">
+        <span>Commercial farm, Kobape, Abeokuta</span>
+        <span>2024&ndash;2025</span>
+      </div>
+      <div class="card-body">
+        Designed and deployed a Notion-based farm management system covering daily financial tracking, feed balance monitoring, livestock mortality analysis, weight progression, and operational activity logs across greenhouse, poultry, broiler, and fish pond production units.
+      </div>
+      <div class="card-tags">
+        <span class="tag">ERP design</span>
+        <span class="tag">Data systems</span>
+        <span class="tag">Farm operations</span>
+        <span class="tag">Notion</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Commercial farm standard operating procedures</div>
+      <div class="card-meta">
+        <span>Ogun State, Nigeria</span>
+        <span>2024</span>
+      </div>
+      <div class="card-body">
+        Authored a suite of operational SOPs covering greenhouse operations, broiler farm management, catfish production, and poultry operations, establishing standardized protocols for a multi-unit commercial farm.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Greenhouse</span>
+        <span class="tag">Broiler management</span>
+        <span class="tag">Catfish production</span>
+        <span class="tag">Poultry</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">Professional background</div>
+    <p class="prose">Over eight years in agribusiness across commercial management, territory development, and farm operations roles in Nigeria. Currently Agriculture Operations Manager at a commercial farm in Ogun State, responsible for field-level oversight across five production units and direct reporting to executive leadership.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">Research track record</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-desc">MSc research project</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-desc">Deployed farm intelligence system</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-desc">Operational SOPs authored</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-desc">Years applied agribusiness</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
